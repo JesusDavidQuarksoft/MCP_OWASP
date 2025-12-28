@@ -1,0 +1,101 @@
+### Ejemplos de uso del MCP OWASP ZAP Server
+
+### 1. Verificar estado del servidor
+GET http://localhost:8080/mcp/status
+
+### 2. Listar todas las herramientas disponibles
+GET http://localhost:8080/mcp/tools
+
+### 3. Iniciar Spider Scan
+POST http://localhost:8080/mcp/tools/zap_spider_scan
+Content-Type: application/json
+
+{
+  "targetUrl": "http://testphp.vulnweb.com"
+}
+
+### 4. Obtener estado del Spider Scan
+POST http://localhost:8080/mcp/tools/zap_get_scan_status
+Content-Type: application/json
+
+{
+  "scanId": "0",
+  "scanType": "spider"
+}
+
+### 5. Obtener URLs descubiertas por el Spider
+POST http://localhost:8080/mcp/tools/zap_get_spider_results
+Content-Type: application/json
+
+{
+  "scanId": "0"
+}
+
+### 6. Iniciar Active Scan (escaneo de vulnerabilidades)
+POST http://localhost:8080/mcp/tools/zap_active_scan
+Content-Type: application/json
+
+{
+  "targetUrl": "http://testphp.vulnweb.com"
+}
+
+### 7. Obtener estado del Active Scan
+POST http://localhost:8080/mcp/tools/zap_get_scan_status
+Content-Type: application/json
+
+{
+  "scanId": "0",
+  "scanType": "active"
+}
+
+### 8. Obtener todas las alertas
+POST http://localhost:8080/mcp/tools/zap_get_alerts
+Content-Type: application/json
+
+{}
+
+### 9. Obtener alertas filtradas por URL
+POST http://localhost:8080/mcp/tools/zap_get_alerts
+Content-Type: application/json
+
+{
+  "baseUrl": "http://testphp.vulnweb.com"
+}
+
+### 10. Obtener resumen de alertas por nivel de riesgo
+POST http://localhost:8080/mcp/tools/zap_get_alerts_summary
+Content-Type: application/json
+
+{}
+
+### 11. Generar reporte HTML
+POST http://localhost:8080/mcp/tools/zap_generate_report
+Content-Type: application/json
+
+{
+  "format": "html",
+  "outputPath": "C:\\temp\\zap-report.html"
+}
+
+### 12. Generar reporte JSON
+POST http://localhost:8080/mcp/tools/zap_generate_report
+Content-Type: application/json
+
+{
+  "format": "json",
+  "outputPath": "C:\\temp\\zap-report.json"
+}
+
+### 13. Detener un escaneo
+POST http://localhost:8080/mcp/tools/zap_stop_scan
+Content-Type: application/json
+
+{
+  "scanId": "0"
+}
+
+### 14. Limpiar sesión de ZAP
+POST http://localhost:8080/mcp/tools/zap_clear_session
+Content-Type: application/json
+
+{}

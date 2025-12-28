@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "owasp-zap": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "C:\\Users\\Jezuz\\OneDrive\\Escritorio\\Quarksoft\\Miguel\\MCP_OWASP\\target\\mcp-owasp-zap-1.0.0.jar"
+      ],
+      "env": {
+        "ZAP_API_URL": "http://localhost:8090",
+        "ZAP_API_KEY": "qmfoa3c2ku6bgqsbr6j8qs6r00",
+        "SERVER_PORT": "8081"
+      }
+    }
+  }
+}
